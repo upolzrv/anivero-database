@@ -17,6 +17,7 @@ This project uses Vite + React + TypeScript and Vercel serverless API routes.
 2. Add environment variables:
    - `ANIVERO_GITHUB_TOKEN`: fine-grained GitHub token with **Contents: Read and write** permission for this repository only.
    - `ANIVERO_ADMIN_PASSWORD`: a long, unique admin password.
+   - `ANIVERO_SESSION_SECRET`: a separate random secret (at least 32 characters) used to sign the HTTP-only admin session cookie.
 3. Deploy. Visit the site and use Admin login.
 
 Never put the GitHub token in frontend code or commit it to this repository. The admin cookie is HTTP-only and expires after 8 hours.
