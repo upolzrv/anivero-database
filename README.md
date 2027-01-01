@@ -1,35 +1,29 @@
 # AniVero Database
 
-Anime metadata and episode-stream database with a web-based admin studio.
+TypeScript anime catalogue and admin CMS backed by Neon PostgreSQL.
+
+## Stack
+React + TypeScript + Vite, Neon PostgreSQL, Vercel TypeScript API routes.
 
 ## Features
-- Anime records: title, slug, synopsis, poster/banner, genres, type, status, year and rating.
-- Multiple seasons per anime and multiple episodes per season.
-- Per-episode stream URL fields (HLS .m3u8 or MP4 URLs supported as stored metadata).
-- Web admin: create, edit and delete anime, seasons and episodes.
-- JSON database stored in this repository at `data/anime.json`; every admin save creates a Git commit.
-- Public read-only database endpoint: `/api/data`.
+Public anime catalogue, search and filters; featured banner; poster, thumbnail, background and trailer URLs; genres and studios; seasons, episodes and multiple stream sources; admin login and create/edit/delete/publish management.
 
-## Deploy
-This project uses Vite + React + TypeScript and Vercel serverless API routes.
+## Neon
+Project: long-cherry-27504262
+Branch: br-orange-mouse-bj90vkew (production)
+Database: neondb
+Tables: anime, seasons, episodes, stream_sources, genres, anime_genres, studios, anime_studios.
 
-1. Import this repository into Vercel.
-2. Add environment variables:
-   - `ANIVERO_GITHUB_TOKEN`: fine-grained GitHub token with **Contents: Read and write** permission for this repository only.
-   - `ANIVERO_ADMIN_PASSWORD`: a long, unique admin password.
-   - `ANIVERO_SESSION_SECRET`: a separate random secret (at least 32 characters) used to sign the HTTP-only admin session cookie.
-3. Deploy. Visit the site and use Admin login.
+## Vercel environment variables
+- DATABASE_URL: pooled Neon connection string for the project, branch and database above.
+- ANIVERO_ADMIN_PASSWORD: unique strong admin password.
+- ANIVERO_SESSION_SECRET: random secret, at least 32 characters.
 
-Never put the GitHub token in frontend code or commit it to this repository. The admin cookie is HTTP-only and expires after 8 hours.
+Keep secrets out of Git and frontend code. Use only media URLs you own or are authorized to use.
 
-## Local development
-```bash
+## Local
 npm install
 npm run dev
-```
-The admin API requires Vercel's local environment setup (`vercel dev`) and the two environment variables.
-
-## Data shape
-See `data/anime.json` and `src/types.ts`. Stream URLs are stored as metadata only; this project does not host or proxy video files. Only add streams you own or are authorized to distribute.
+Use vercel dev for local serverless API routes with environment variables.
 
 Made by UPOL
