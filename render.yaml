@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: anivero-database
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/auth
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ANIVERO_ADMIN_PASSWORD
+        sync: false
+      - key: ANIVERO_SESSION_SECRET
+        generateValue: true
